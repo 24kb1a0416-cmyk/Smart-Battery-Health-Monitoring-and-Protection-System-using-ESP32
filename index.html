@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Battery Health Monitoring and Protection System using ESP32</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f3f0ff;margin:0;padding:15px;padding-bottom:40px}
+.header{display:flex;justify-content:space-between;align-items:flex-start}
+h1{color:#5b3df5;margin:0;font-size:30px}
+.header p{color:#666;margin:5px 0 0}
+.live{background:#d1fae5;color:#15803d;padding:8px 18px;border-radius:30px;font-weight:bold;white-space:nowrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:20px}
+.card{border-radius:22px;padding:20px;color:white}
+.purple{background:#7c5cfc}.green{background:#00b894}.orange{background:#ff9f1a}.red{background:#ff5e6c}
+.card h2{font-size:36px;margin:0}.card p{font-size:17px;margin:8px 0 0}
+.search{width:100%;padding:15px;border-radius:15px;border:1px solid #ddd;margin-top:22px;font-size:16px}
+.item{background:white;padding:16px;border-radius:20px;margin-top:12px;display:flex;justify-content:space-between;align-items:center}
+.badge{padding:7px 14px;border-radius:20px;font-weight:bold;font-size:13px}
+.safe{background:#d1fae5;color:#15803d}.good{background:#ffe0e3;color:#d63031}
+.footer{text-align:center;margin-top:30px;color:#777;line-height:1.6}
+.footer b{color:#5b3df5}
+.btn{display:block;text-align:center;background:#5b3df5;color:white;padding:14px;border-radius:15px;text-decoration:none;font-weight:bold;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="header">
+<div><h1>🔋 Smart Battery</h1><p>Health Monitoring and Protection System using ESP32</p></div>
+<div class="live">● Live</div>
+</div>
+<div class="grid">
+<div class="card purple"><h2 id="volt">4.12 V</h2><p>Voltage</p></div>
+<div class="card green"><h2 id="soc">82%</h2><p>Charge - SOC</p></div>
+<div class="card orange"><h2 id="temp">32°C</h2><p>Temperature</p></div>
+<div class="card red"><h2 id="health">GOOD</h2><p>Health - SOH 96%</p></div>
+</div>
+<input class="search" placeholder="🔍 Search battery status..." onkeyup="searchFunction(this.value)">
+<h2>Recent Protection Status</h2>
+<div id="list">
+<div class="item"><div><b>⚡ Over Voltage Protection</b><br><span>Cut-off at 4.25V</span></div><span class="badge safe">Protected</span></div>
+<div class="item"><div><b>🌡️ Over Temperature Protection</b><br><span>Cut-off at 45°C</span></div><span class="badge safe">Protected</span></div>
+<div class="item"><div><b>🔌 Over Current Protection</b><br><span>Cut-off at 2.0A</span></div><span class="badge safe">Protected</span></div>
+<div class="item"><div><b>🔋 Under Voltage Protection</b><br><span>Cut-off at 3.0V</span></div><span class="badge good">Active</span></div>
+</div>
+<div class="footer"><b>Smart Battery Health Monitoring and Protection System</b><br>Using ESP32 • INA219 • DS18B20 • OLED • Relay<br>Academic Project 2026</div>
+<script>
+setInterval(()=>{
+let v=(3.95+Math.random()*0.25).toFixed(2);
+document.getElementById('volt').innerText=v+" V";
+document.getElementById('soc').innerText=Math.floor(78+Math.random()*15)+"%";
+document.getElementById('temp').innerText=Math.floor(30+Math.random()*6)+"°C";
+},2000);
+function searchFunction(val){val=val.toLowerCase();document.querySelectorAll('#list .item').forEach(it=>{it.style.display=it.innerText.toLowerCase().includes(val)?"flex":"none"})}
+</script>
+</body>
+                           </html>
